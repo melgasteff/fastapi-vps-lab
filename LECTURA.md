@@ -12,7 +12,7 @@ Claude Code creó/modificó estos archivos:
 Mi revisión:
 - El contenido está correcto porque cumple con la indicación dada. En el archivo se explica brevemente el proyecto, Claude logró inferir el contexto del proyecto de manera autónoma
 - Cambiaría o mejoraría la sección "Propósito" para que refleje los objetivos reales del proyecto o el desafío técnico específico, eliminando cualquier suposición que la IA haya hecho sobre el nombre del proyecto principal si este fuera incorrecto.
-Véase evidencias/Mini tarea 1 - Crear readme.png
+Véase Mini_tarea_1_Crear_readme.png
 
 # 1.2 VPS y SHH
 
@@ -23,9 +23,9 @@ La administración del sistema se diferencia principalmente por el nivel de priv
 Es importante tener en cuenta que exponer puertos públicos (como el 22 para SSH o el 80 para web) hace que el servidor sea visible y accesible para toda internet, incluyendo bots y atacantes, lo que aumenta el riesgo de ataques como accesos no autorizados o explotación de vulnerabilidades. Abrir el puerto 8000 temporalmente significa configurar el firewall del VPS (como ufw) para permitir tráfico entrante a través de ese puerto específico. Que esta apertura sea temporal, implica que el puerto debe cerrarse inmediatamente después de la prueba para reducir la superficie de ataque del servidor.
 
 ## Mini tarea aislada
-Véase en evidencias/Mini tarea 2 - Activar venv pt1.png
-Véase en evidencias/Mini tarea 2 - Activar venv pt2.png
-Véase en evidencias/Mini tarea 2 - conexión SSH.png
+Véase Mini_tarea_2_Activar_venv_pt1.png
+Véase Mini_tarea_2_Activar_venv_pt2.png
+Véase Mini_tarea_2_Conexion_SSH.png
 
 # 1.3 Python, entornos virtuales y pip
 Python es un lenguaje de programación interpretado de alto nivel que destaca por su legibilidad y versatilidad, siendo utilizado tanto para desarrollo web como para ciencia de datos. Para gestionar las librerías externas que este lenguaje requiere, se utiliza pip, que es el instalador estándar de paquetes encargado de descargar y administrar dependencias adicionales que no vienen incluidas en la instalación base de Python.
@@ -36,8 +36,8 @@ La gestión de estas dependencias se consolida en el archivo requirements.txt. E
 
 ## Mini tarea aislada
 En el archivo requirements.txt se registra el conjunto completo de dependencias con sus versiones fijas exactas, con el objetivo de asegurar que cualquier persona que descargue el proyecto pueda reproducir el mismo entorno funcional que el desarrollador original. En este caso, se listan cinco librerías: la que se instaló manualmente, requests, utilizada para realizar peticiones HTTP, y otras cuatro librerías adicionales que corresponden a sus dependencias transitivas.
-Véase en evidencias/Mini tarea 3 - documentacion.png
-Véase en evicencias/Mini tarea 3 - instalar FastApi y Uvicorn.png
+Véase Mini_tarea_3_Documentacion.png
+Véase Mini_tarea_3_Instalar_FastApi_y_Uvicorn.png
 
 # 1.4 FastApi
 FastAPI es un framework web moderno y de alto rendimiento para construir APIs con Python 3.8+, basado en anotaciones de tipo estándar que se destaca por su velocidad y eficiencia. Dentro de este framework, un endpoint es una ruta específica asociada a un método HTTP que define una acción en la API, siendo el punto de interacción entre cliente y servidor. Por ejemplo, el método HTTP GET que se utiliza para obtener datos desde el servidor, como cuando se accede a una página web desde el navegador.
@@ -47,7 +47,7 @@ Además, FastAPI permite manejar datos dinámicos mediante parámetros. Los path
 Por otro lado, FastAPI incluye automáticamente herramientas como Swagger UI, una interfaz interactiva que permite visualizar y probar los endpoints desde el navegador. Esto es posible porque el framework genera documentación automática utilizando estándares como OpenAPI y JSON Schema, aprovechando las anotaciones de tipo de Python. De esta manera, la documentación se mantiene siempre actualizada y alineada con el código, sin necesidad de escribirla manualmente.
 
 ## Mini tarea aislada
-Véase en evidencias/Mini tarea 4 - mini_api.png
+Véase Mini_tarea_4_mini_api.png
 
 # 1.5 Uvicorn
 Es una implementación de servidor web de alto rendimiento para Python, diseñada para ser rápida y ligera.Implementa el estándar ASGI (Asynchronous Server Gateway Interface), que es el sucesor de WSGI y define una interfaz entre servidores, frameworks y aplicaciones, permitiendo trabajar con programación asíncrona y soportar protocolos modernos.
@@ -78,7 +78,7 @@ JSONPlaceholder ofrece datos ficticios de recursos como publicaciones, comentari
 Ninguna de estas tres APIs requiere actualmente una API key, lo que permite su uso inmediato para pruebas sin necesidad de registro. Para el proyecto actual, el endpoint a consumir es /posts/1 del servicio JSONPlaceholder, accesible a través de la URL base https://jsonplaceholder.typicode.com, el cual devuelve la información de una publicación específica en formato JSON.
 
 ## Mini tarea aislada 
-Véase en evidencias/Mini tarea 7- cURL.png
+Véase Mini_tarea_7_cURL.png
 
 # 1.8 Systemd
 systemd es un sistema de inicialización y gestor de servicios en Linux encargado de arrancar el sistema operativo y administrar procesos en segundo plano. Dentro de este sistema, un archivo .service define cómo se ejecuta y controla una aplicación como servicio. Además, configuraciones como Restart=always permiten que el servicio se reinicie automáticamente si se detiene, asegurando mayor disponibilidad.
