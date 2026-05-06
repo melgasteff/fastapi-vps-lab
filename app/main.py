@@ -1,10 +1,15 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import httpx
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.config import APP_NAME, DEBUG
 from app.routers import external
+
+STATIC_DIR = Path(__file__).parent.parent / "static"
 
 
 @asynccontextmanager
@@ -16,12 +21,13 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title=APP_NAME, debug=DEBUG, lifespan=lifespan)
 
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.include_router(external.router)
 
 
 @app.get("/")
 async def root():
-    return {"message": f"Bienvenido a {APP_NAME}"}
+    return FileResponse(STATIC_DIR / "index.html")
 
 
 @app.get("/health")
