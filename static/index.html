@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FastAPI VPS Lab</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .method {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #166534;
+      color: #86efac;
+      letter-spacing: 0.05em;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .route {
+      font-size: 0.75rem;
+      color: #475569;
+      font-family: monospace;
+    }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 0.45rem 0.65rem;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      color: #e2e8f0;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 150ms;
+    }
+
+    input:focus { border-color: #3b82f6; }
+
+    .row { display: flex; gap: 0.5rem; }
+    .row input { flex: 1; }
+
+    label {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    button {
+      padding: 0.45rem 1rem;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 150ms;
+      align-self: flex-start;
+    }
+
+    button:hover { background: #1d4ed8; }
+    button:active { background: #1e40af; }
+
+    .result {
+      background: #0f172a;
+      border: 1px solid #1e3a5f;
+      border-radius: 6px;
+      padding: 0.65rem;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.78rem;
+      color: #7dd3fc;
+      white-space: pre-wrap;
+      word-break: break-all;
+      min-height: 2.5rem;
+      display: none;
+    }
+
+    .result.visible { display: block; }
+    .result.error { color: #fca5a5; border-color: #7f1d1d; }
+  </style>
+</head>
+<body>
+
+<h1>FastAPI VPS Lab</h1>
+<p class="subtitle">Playground de endpoints</p>
+
+<div class="grid">
+
+  <!-- Health -->
+  <div class="card">
+    <div class="card-header">
+      <span class="method">GET</span>
+      <span class="card-title">Health check</span>
+    </div>
+    <span class="route">/health</span>
+    <button onclick="call('/health', 'r-health')">Ejecutar</button>
+    <pre class="result" id="r-health"></pre>
+  </div>
+
+  <!-- Student -->
+  <div class="card">
+    <div class="card-header">
+      <span class="method">GET</span>
+      <span class="card-title">Student</span>
+    </div>
+    <span class="route">/student</span>
+    <button onclick="call('/student', 'r-student')">Ejecutar</button>
+    <pre class="result" id="r-student"></pre>
+  </div>
+
+  <!-- Echo -->
+  <div class="card">
+    <div class="card-header">
+      <span class="method">GET</span>
+      <span class="card-title">Echo</span>
+    </div>
+    <span class="route">/echo/{text}</span>
+    <div>
+      <label for="echo-text">Texto</label>
+      <input id="echo-text" type="text" placeholder="Hola mundo" />
+    </div>
+    <button onclick="callEcho()">Ejecutar</button>
+    <pre class="result" id="r-echo"></pre>
+  </div>
+
+  <!-- Calculator -->
+  <div class="card">
+    <div class="card-header">
+      <span class="method">GET</span>
+      <span class="card-title">Calculadora — suma</span>
+    </div>
+    <span class="route">/calculator/sum?a=&b=</span>
+    <div class="row">
+      <div style="flex:1">
+        <label for="calc-a">A</label>
+        <input id="calc-a" type="number" placeholder="3" value="3" />
+      </div>
+      <div style="flex:1">
+        <label for="calc-b">B</label>
+        <input id="calc-b" type="number" placeholder="7" value="7" />
+      </div>
+    </div>
+    <button onclick="callCalc()">Ejecutar</button>
+    <pre class="result" id="r-calc"></pre>
+  </div>
+
+  <!-- Todo -->
+  <div class="card">
+    <div class="card-header">
+      <span class="method">GET</span>
+      <span class="card-title">Todo por ID</span>
+    </div>
+    <span class="route">/external/todo/{id}</span>
+    <div>
+      <label for="todo-id">ID</label>
+      <input id="todo-id" type="number" placeholder="1" value="1" min="1" max="200" />
+    </div>
+    <button onclick="callTodo()">Ejecutar</button>
+    <pre class="result" id="r-todo"></pre>
+  </div>
+
+  <!-- Posts list -->
+  <div class="card">
+    <div class="card-header">
+      <span class="method">GET</span>
+      <span class="card-title">Posts — lista</span>
+    </div>
+    <span class="route">/external/posts</span>
+    <button onclick="call('/external/posts', 'r-posts')">Ejecutar</button>
+    <pre class="result" id="r-posts"></pre>
+  </div>
+
+  <!-- Post by ID -->
+  <div class="card">
+    <div class="card-header">
+      <span class="method">GET</span>
+      <span class="card-title">Post por ID</span>
+    </div>
+    <span class="route">/external/posts/{id}</span>
+    <div>
+      <label for="post-id">ID</label>
+      <input id="post-id" type="number" placeholder="1" value="1" min="1" max="100" />
+    </div>
+    <button onclick="callPost()">Ejecutar</button>
+    <pre class="result" id="r-post"></pre>
+  </div>
+
+  <!-- Country -->
+  <div class="card">
+    <div class="card-header">
+      <span class="method">GET</span>
+      <span class="card-title">País</span>
+    </div>
+    <span class="route">/external/country/{name}</span>
+    <div>
+      <label for="country-name">Nombre (en inglés)</label>
+      <input id="country-name" type="text" placeholder="Paraguay" value="Paraguay" />
+    </div>
+    <button onclick="callCountry()">Ejecutar</button>
+    <pre class="result" id="r-country"></pre>
+  </div>
+
+  <!-- Weather -->
+  <div class="card">
+    <div class="card-header">
+      <span class="method">GET</span>
+      <span class="card-title">Clima — Asunción</span>
+    </div>
+    <span class="route">/external/weather/asuncion</span>
+    <button onclick="call('/external/weather/asuncion', 'r-weather')">Ejecutar</button>
+    <pre class="result" id="r-weather"></pre>
+  </div>
+
+</div>
+
+<script>
+  async function call(url, resultId) {
+    const el = document.getElementById(resultId);
+    el.textContent = 'Cargando...';
+    el.className = 'result visible';
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      el.textContent = JSON.stringify(data, null, 2);
+      el.classList.remove('error');
+    } catch (e) {
+      el.textContent = 'Error: ' + e.message;
+      el.classList.add('error');
+    }
+  }
+
+  function callEcho() {
+    const text = document.getElementById('echo-text').value.trim() || 'hola';
+    call(`/echo/${encodeURIComponent(text)}`, 'r-echo');
+  }
+
+  function callCalc() {
+    const a = document.getElementById('calc-a').value;
+    const b = document.getElementById('calc-b').value;
+    call(`/calculator/sum?a=${a}&b=${b}`, 'r-calc');
+  }
+
+  function callTodo() {
+    const id = document.getElementById('todo-id').value || 1;
+    call(`/external/todo/${id}`, 'r-todo');
+  }
+
+  function callPost() {
+    const id = document.getElementById('post-id').value || 1;
+    call(`/external/posts/${id}`, 'r-post');
+  }
+
+  function callCountry() {
+    const name = document.getElementById('country-name').value.trim() || 'Paraguay';
+    call(`/external/country/${encodeURIComponent(name)}`, 'r-country');
+  }
+</script>
+
+</body>
+</html>
